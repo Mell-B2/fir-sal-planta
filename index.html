@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FIR Oceânica do Sal — vista em planta e corte vertical</title>
+<style>
+:root{--bg:#f3f5f7;--fg:#13232f;--mut:#566774;--card:#fff;--bd:#cfd8de;--A:#c8372d;--C:#1f6fc2;--G:#3f7d12;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1620;--fg:#e6eef3;--mut:#93a6b3;--card:#13222f;--bd:#2c4258;--A:#ff6b5e;--C:#5aa8ff;--G:#8fd14f}}
+:root[data-theme="dark"]{--bg:#0b1620;--fg:#e6eef3;--mut:#93a6b3;--card:#13222f;--bd:#2c4258;--A:#ff6b5e;--C:#5aa8ff;--G:#8fd14f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.45}
+header,main{max-width:1200px;margin:0 auto;padding:0 18px}
+header{padding-top:16px}
+h1{font-size:1.3rem;margin:0 0 4px}
+h2{font-size:1.05rem;margin:22px 0 8px}
+header p,.note{margin:0;color:var(--mut);font-size:.84rem;max-width:90ch}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px}
+.bar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:10px 0;font-size:.85rem}
+.bar label{display:flex;gap:6px;align-items:center;cursor:pointer}
+button{font:inherit;font-size:.85rem;padding:6px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--C);outline-offset:2px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--fg);font-family:"Trebuchet MS","Segoe UI",sans-serif}
+svg *{vector-effect:non-scaling-stroke}
+.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:.84rem;margin-top:8px}
+.lg span{display:flex;gap:6px;align-items:center}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.82rem}
+th,td{border-bottom:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:700}
+@media print{body{background:#fff}.bar{display:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>FIR Oceânica do Sal (GVSC): vista em planta e corte vertical</h1>
+<p>Representação esquemática com os limites da FIR/UIR, a TMA do Sal, as CTR e ATZ, as radioajudas e as aerovias. As cores identificam a classe de espaço aéreo.</p>
+</header>
+<main>
+<div class="bar">
+<label><input type="checkbox" id="tUp" checked>Aerovias superiores (UTA)</label>
+<label><input type="checkbox" id="tLo" checked>Aerovias inferiores (FIR)</label>
+<label><input type="checkbox" id="tNv" checked>Radioajudas</label>
+<label><input type="checkbox" id="tWp" checked>Pontos de reporte</label>
+<label><input type="checkbox" id="tGr" checked>Graticule</label>
+<button id="bAll">Vista geral</button><button id="bZoom">Zoom nas ilhas</button>
+</div>
+<div class="card"><svg id="map" role="img" aria-label="Vista em planta da FIR Oceânica do Sal"></svg></div>
+<div class="lg">
+<span><i class="sw" style="background:var(--A)"></i>Classe A (UTA acima do FL245; rotas FL195–FL245)</span>
+<span><i class="sw" style="background:var(--C)"></i>Classe C (TMA, CTR, ATZ do Sal e Boa Vista, rotas inferiores)</span>
+<span><i class="sw" style="background:var(--G)"></i>Classe G (FIR inferior, ATZ com AFIS)</span>
+<span>Linha contínua: aerovias superiores · tracejada: inferiores · pontilhada fina: prolongamento para fora da FIR, como na carta</span>
+</div>
+<p class="note" style="margin-top:8px"><b>Zonas P/R/D:</b> o ENR 5.1 do e-AIP de Cabo Verde consta como [NIL] na edição consultada (AIRAC 2024-02-22), ou seja, não há zonas proibidas, restritas ou perigosas publicadas. <b>Altitude de transição:</b> 7000 ft (AD 2.17, Sal). <b>Separação FIR/UTA:</b> FL245.</p>
+
+<h2>Corte vertical (esquema)</h2>
+<div class="card"><svg id="prof" viewBox="0 0 800 390" role="img" aria-label="Corte vertical com limites e classes"></svg></div>
+
+<h2>Limites e classes por volume</h2>
+<div class="card sc"><table>
+<thead><tr><th>Volume</th><th>Limite inferior</th><th>Limite superior</th><th>Classe</th></tr></thead>
+<tbody>
+<tr><td>UIR / UTA Sal Oceânica</td><td>FL245</td><td>Ilimitado</td><td>A</td></tr>
+<tr><td>FIR inferior (fora da TMA/CTR/ATZ)</td><td>GND/MSL</td><td>FL245</td><td>G (a confirmar)</td></tr>
+<tr><td>Sal TMA</td><td>700 ft AGL</td><td>FL245</td><td>C (700 ft–FL195) e A (FL195–FL245)</td></tr>
+<tr><td>CTR combinada Sal + Boa Vista (GVAC_APP)</td><td>GND/MSL</td><td>FL085</td><td>C</td></tr>
+<tr><td>ATZ Sal (GVAC_TWR) e Boa Vista (GVBA_TWR)</td><td>GND/MSL</td><td>1500 ft</td><td>C</td></tr>
+<tr><td>CTR São Vicente (GVSV_TWR)</td><td>GND/MSL</td><td>FL105</td><td>C</td></tr>
+<tr><td>CTR Praia (GVNP_TWR)</td><td>GND/MSL</td><td>FL085</td><td>C</td></tr>
+<tr><td>ATZ São Nicolau, Maio e São Filipe (AFIS)</td><td>GND/MSL</td><td>2000 ft</td><td>G</td></tr>
+<tr><td>Aerovias inferiores (A602, B623, R976, W11 a W47)</td><td>3000 ft AMSL (W35, W41, W42 e W47: FL085)</td><td>FL245</td><td>C (até FL195) e A (FL195–FL245)</td></tr>
+<tr><td>Aerovias superiores (UA602, UR976, UB623, UW11 a UW47)</td><td>FL245</td><td>Ilimitado (UB623: FL280)</td><td>A</td></tr>
+</tbody></table></div>
+<p class="note" style="margin:10px 0 24px">Fontes: carta vertical e carta em planta da TMA fornecidas pelo docente (limites verticais e contorno da FIR e da TMA); e-AIP de Cabo Verde, ENR 3.1 (AIRAC 2024-04-18), ENR 4.1, ENR 5.1 e AD 2.17 do GVAC. Posições aproximadas: nomes das FIR vizinhas, raios das CTR de São Vicente e da Praia e das ATZ. Confirma tudo na edição em vigor do AIP antes de entregar.</p>
+</main>
+<script>
+(function(){
+var X=function(o){return 770+(o+25.2)*60},Y=function(a){return 507-(a-17.05)*60};
+var PT={MOGSA:[14.6883,-20.2114],SONVA:[14.8372,-22.0772],TOBIK:[15.8617,-21.7683],IPERA:[20.365,-20.7],DIMKI:[17.8889,-22.2481],ODMEN:[13.8983,-24.3428],ONOBI:[13.6933,-24.4417],LUMPO:[15.68,-20],POLMO:[16.2747,-21.6428],PINPO:[17.6514,-21.9383],GUNET:[19.595,-19.735],OPADU:[15.9383,-21.87],UNAMA:[16.2867,-21.67],IRANI:[17.7183,-24.3033],GAMBA:[18.9517,-26.0617],ULTEM:[21.4961,-29.8],BORTA:[13.9206,-20.7292],BULVO:[14.0411,-24.5033],KEGIL:[18.1578,-24.9203],VONTO:[14.4672,-22.1928],MOPAK:[18.1222,-24.0472],LININ:[18.1514,-24.7567],NEMDOT:[18.0992,-23.5317],RANUR:[15.4567,-25.6922],MELUT:[16.1319,-26.2667],EVKAST:[17.8008,-26.0211],EDUMO:[22.915,-23.6017],KEPAST:[14.8061,-28.4778],CVS:[16.7367,-22.9511],SNT:[14.9391,-23.4821],SVT:[16.8292,-25.0647],BVT:[16.1342,-22.8881]};
+var NAV={CVS:['VOR/DME','Sal'],SNT:['VOR/DME','Praia'],SVT:['NDB','São Vicente'],BVT:['NDB','Boa Vista'],NCL:['NDB','Nicolau (L)']};
+var LO=[['A602',['MOGSA','TOBIK','CVS'],.3],['B623',['IPERA','DIMKI','CVS','ODMEN','ONOBI'],.62],['R976',['LUMPO','POLMO','CVS'],.3],['W11',['PINPO','CVS'],.35],['W12',['CVS','SNT'],.35],['W13',['CVS','BULVO'],.35],['W14',['CVS','SVT'],.35],['W15',['CVS','KEGIL'],.35],['W21',['DIMKI','BVT'],.35],['W22',['PINPO','BVT'],.35],['W23',['BVT','SNT'],.35],['W31',['MOGSA','SONVA','SNT'],.55],['W32',['BORTA','VONTO','SNT'],.35],['W33',['SNT','ODMEN'],.35],['W34',['SNT','BULVO'],.35],['W35',['SVT','SNT'],.35],['W41',['LININ','SVT'],.35],['W42',['MOPAK','SVT'],.35],['W43',['NEMDOT','SVT'],.35],['W45',['SVT','RANUR'],.35],['W46',['SVT','MELUT'],.35],['W47',['EVKAST','SVT'],.35]];
+var UP=[['UA602',['MOGSA','OPADU','CVS'],.7],['UB623',['CVS','ONOBI'],.8],['UR976',['LUMPO','UNAMA','CVS','IRANI','GAMBA','ULTEM'],.8],['UW11',['GUNET','PINPO','CVS'],.3],['UW21',['DIMKI','BVT'],.65],['UW22',['PINPO','BVT'],.65],['UW23',['BVT','SNT'],.65],['UW31',['MOGSA','SNT'],.25],['UW32',['BORTA','SNT'],.65],['UW33',['SNT','ODMEN'],.65],['UW34',['SNT','BULVO'],.65],['UW35',['SVT','SNT'],.65],['UW41',['EDUMO','LININ','SVT'],.65],['UW42',['MOPAK','SVT'],.65],['UW43',['IPERA','NEMDOT','SVT'],.65],['UW45',['SVT','RANUR'],.65],['UW46',['SVT','MELUT','KEPAST'],.65],['UW47',['ULTEM','EVKAST','SVT'],.65]];
+LO=[['A602',['MOGSA','RAMOL','CVS'],.3],['B623',['IPERA','PISPU','CVS','AGTIL','ONOBI'],.62],['R976',['LUMPO','POLMO','CVS'],.3],['W11',['PINPO','CVS'],.35],['W12',['CVS','SNT'],.35],['W13',['CVS','BULVO'],.35],['W14',['CVS','SVT'],.35],['W15',['CVS','KESIK'],.35],['W21',['PISPU','BVT'],.35],['W22',['PINPO','BVT'],.35],['W23',['BVT','SNT'],.35],['W31',['MOGSA','SONVA','SNT'],.55],['W32',['BORTA','VONTO','SNT'],.35],['W33',['SNT','AGTIL'],.35],['W34',['SNT','BULVO'],.35],['W35',['SVT','SNT'],.35],['W41',['LININ','SVT'],.35],['W42',['MOPAC','SVT'],.35],['W43',['NEMDO','SVT'],.35],['W45',['SVT','DENER'],.35],['W46',['SVT','EDIPA'],.35],['W47',['EVKAS','SVT'],.35]];
+UP=[['UA602',['MOGSA','ORABI','CVS'],.7],['UB623',['CVS','ONOBI'],.8],['UR976',['ULTEM','GAMBA','IREDO','CVS','UGAMA','LUMPO'],.8],['UW11',['GUNET','PINPO','CVS'],.3],['UW21',['PISPU','BVT'],.65],['UW22',['PINPO','BVT'],.65],['UW23',['BVT','SNT'],.65],['UW31',['MOGSA','SNT'],.25],['UW32',['BORTA','SNT'],.65],['UW33',['SNT','AGTIL'],.65],['UW34',['SNT','BULVO'],.65],['UW35',['SVT','SNT'],.65],['UW41',['EDUMO','SVT'],.5],['UW42',['MOPAC','SVT'],.65],['UW43',['IPERA','SVT'],.5],['UW45',['SVT','DENER'],.65],['UW46',['SVT','KENOX'],.65],['UW47',['ULTEM','SVT'],.5],['UN741',['EDUMO','GAMBA','KENOX'],.3],['UN866',['TENPA','IREDO','AMDOL'],.3],['UN873',['IPERA','CVS','POMAT'],.3],['UN857',['GUNET','ORABI','BOTNO'],.3]];
+var FIRP=[[33,511],[772,60],[1097,333],[1083,395],[1087,622],[1005,746]];
+var TMAP=[[760,442],[910,440],[965,462],[990,520],[975,580],[930,665],[870,715],[820,700],[765,640],[710,570],[692,520],[710,470]];
+var ISL=[[-25.2,17.05,8],[-24.98,16.85,4],[-24.73,16.78,2],[-24.3,16.6,5],[-22.93,16.74,4],[-22.8,16.1,8],[-23.18,15.2,5],[-23.6,15.05,9],[-24.4,14.95,6],[-24.7,14.85,3]];
+var CH={AGTIL:[13.8708,-24.3058],AMDOL:[14.3533,-26.3583],BULVO:[14.0411,-24.5033],BOTNO:[13.5,-23.2417],EDUMO:[22.915,-23.6017],DENER:[15.4567,-25.6922],GAMBA:[18.9517,-26.0617],GUNET:[19.5833,-19.735],IREDO:[17.7183,-24.3033],KENOX:[14.81,-28.4933],MOPAC:[18.1222,-24.0472],ORABI:[15.9383,-21.8689],PINPO:[17.6514,-21.9356],PISPU:[17.8889,-22.2481],POMAT:[13.8767,-24.5967],TENPA:[21.35,-21.9733],ULTEM:[21.4933,-29.8017],KESIK:[18.1578,-24.9203],EDIPA:[16.1319,-26.2667],EVKAS:[17.8008,-26.0211],NEMDO:[18.0992,-23.5317],RAMOL:[15.8617,-21.7683],UGAMA:[16.2867,-21.67],NCL:[16.5628,-24.2832]};for(var kk in CH)PT[kk]=CH[kk];
+function pp(n){var p=PT[n];return [X(p[1]),Y(p[0])]}
+function st(c,fo,sw,da){return 'style="fill:'+(fo?'var(--'+c+')':'none')+';fill-opacity:'+(fo||0)+';stroke:var(--'+c+');stroke-width:'+sw+(da?';stroke-dasharray:'+da:'')+'"'}
+function poly(a){return a.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')}
+function smooth(a){var n=a.length,d='M'+a[0][0]+','+a[0][1];for(var i=0;i<n;i++){var p0=a[(i+n-1)%n],p1=a[i],p2=a[(i+1)%n],p3=a[(i+2)%n];d+=' C'+(p1[0]+(p2[0]-p0[0])/6)+','+(p1[1]+(p2[1]-p0[1])/6)+' '+(p2[0]-(p3[0]-p1[0])/6)+','+(p2[1]-(p3[1]-p1[1])/6)+' '+p2[0]+','+p2[1]}return d+'Z'}
+function circ(c,r){var a=[];for(var i=0;i<48;i++){var t=i/48*6.2832;a.push([c[0]+r*Math.cos(t),c[1]+r*Math.sin(t)])}return a}
+function cap(a,b,r){var th=Math.atan2(b[1]-a[1],b[0]-a[0]),o=[],i,t;for(i=0;i<=20;i++){t=th-1.5708+i/20*3.1416;o.push([b[0]+r*Math.cos(t),b[1]+r*Math.sin(t)])}for(i=0;i<=20;i++){t=th+1.5708+i/20*3.1416;o.push([a[0]+r*Math.cos(t),a[1]+r*Math.sin(t)])}return o}
+function along(p,f){var L=0,d=[],i;for(i=1;i<p.length;i++){d.push(Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));L+=d[i-1]}var t=L*f;for(i=0;i<d.length;i++){if(t<=d[i]||i==d.length-1){var u=Math.min(1,t/d[i]);return [p[i][0]+(p[i+1][0]-p[i][0])*u,p[i][1]+(p[i+1][1]-p[i][1])*u]}t-=d[i]}}
+function tx(x,y,t,fs,an,b){return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="'+fs.toFixed(1)+'" text-anchor="'+(an||'start')+'"'+(b?' font-weight="700"':'')+'>'+t+'</text>'}
+function dseg(q,a,b){var l=(b[0]-a[0])*(b[0]-a[0])+(b[1]-a[1])*(b[1]-a[1]),t=l?Math.max(0,Math.min(1,((q[0]-a[0])*(b[0]-a[0])+(q[1]-a[1])*(b[1]-a[1]))/l)):0;return Math.hypot(q[0]-a[0]-t*(b[0]-a[0]),q[1]-a[1]-t*(b[1]-a[1]))}
+function nearF(q){var m=1e9;for(var i=0;i<FIRP.length;i++)m=Math.min(m,dseg(q,FIRP[i],FIRP[(i+1)%FIRP.length]));return m}
+function ext(p,c){var o='';[[p[0],p[1]],[p[p.length-1],p[p.length-2]]].forEach(function(x){if(nearF(x[0])<30){var dx=x[0][0]-x[1][0],dy=x[0][1]-x[1][1],L=Math.hypot(dx,dy);o+='<line x1="'+x[0][0]+'" y1="'+x[0][1]+'" x2="'+(x[0][0]+dx/L*320)+'" y2="'+(x[0][1]+dy/L*320)+'" '+st(c,0,1.2,'2 4')+'/>'}});return o}
+function route(r,c,s,da){
+  var p=r[1].map(pp),m=along(p,r[2]),fs=11*s,w=r[0].length*fs*.62+6*s;
+  return ext(p,c)+'<polyline points="'+poly(p)+'" '+st(c,0,/^U[NR]/.test(r[0])?3.6:2,da)+'/>'+'<rect x="'+(m[0]-w/2)+'" y="'+(m[1]-fs*.8)+'" width="'+w+'" height="'+(fs*1.3)+'" rx="'+2*s+'" style="fill:var(--card);stroke:var(--'+c+');stroke-width:1"/>'+tx(m[0],m[1]+fs*.22,r[0],fs,'middle',1);
+}
+function render(s,vb){
+  var h='',fs=13*s,i;
+  h+='<g id="gGr">';
+  for(i=-40;i<=-15;i+=5)h+='<line x1="'+X(i)+'" y1="-100" x2="'+X(i)+'" y2="900" style="stroke:var(--bd);stroke-width:1"/>'+tx(X(i)+3,Y(11.4),Math.abs(i)+'°W',10*s);
+  for(i=10;i<=25;i+=5)h+='<line x1="-200" y1="'+Y(i)+'" x2="1500" y2="'+Y(i)+'" style="stroke:var(--bd);stroke-width:1"/>'+tx(-12,Y(i)-3,i+'°N',10*s);
+  h+='</g>';
+  h+='<polygon points="'+poly(FIRP)+'" '+st('G',.09,2.5)+'/>';
+  h+=tx(330,470,'FIR / UIR SAL OCEÂNICA (GVSC)',17*s,'middle',1)+tx(330,470+19*s,'FIR inferior: classe G (GND–FL245) · UIR: classe A (FL245+)',12*s,'middle');
+  h+=tx(250,250,'Santa Maria Oceânica (LPPO)',13*s,'middle')+tx(880,40,'Canárias (GCCC)',13*s,'middle')+tx(1130,500,'Dakar Oceânica (GOOO)',13*s,'start')+tx(150,650,'Piarco (TTZP)',13*s,'middle');
+  h+=tx(250,266,'(posição aproximada)',10*s,'middle')+tx(880,56,'(posição aproximada)',10*s,'middle');
+  h+='<path d="'+smooth(TMAP)+'" '+st('C',.07,2.5,'8 4')+'/>';
+  h+=tx(835,458,'SAL TMA',15*s,'middle',1)+tx(835,458+14*s,'700 ft AGL–FL245 · C (–FL195) / A (FL195–FL245)',10.5*s,'middle');
+  var SAL=pp('CVS'),BV=[X(-22.8881),Y(16.1342)],SV=[X(-25.0553),Y(16.833)],PR=[X(-23.494),Y(14.945)],SN=[X(-24.28),Y(16.59)],MA=[X(-23.213),Y(15.156)],SF=[X(-24.48),Y(14.885)];
+  h+='<polygon points="'+poly(cap(SAL,BV,20))+'" '+st('C',.16,2)+'/>';
+  h+='<polygon points="'+poly(circ(SV,30))+'" '+st('C',.16,2,'5 3')+'/><polygon points="'+poly(circ(PR,28))+'" '+st('C',.16,2,'5 3')+'/>';
+  [SAL,BV].forEach(function(c){h+='<polygon points="'+poly(circ(c,9))+'" '+st('C',.35,1.5)+'/>'});
+  [SN,MA,SF].forEach(function(c){h+='<polygon points="'+poly(circ(c,9))+'" '+st('G',.3,1.5)+'/>'});
+  ISL.forEach(function(o){h+='<circle cx="'+X(o[0])+'" cy="'+Y(o[1])+'" r="'+o[2]+'" style="fill:var(--fg);fill-opacity:.35;stroke:none"/>'});
+  h+=tx(SAL[0]+26,SAL[1]-24,'CTR Sal+Boa Vista · GND–FL085 · C',11*s)+tx(SAL[0]+26,SAL[1]-24+12*s,'(ATZ GND–1500 ft · C)',9.5*s);
+  h+=tx(SV[0]-34,SV[1]-34,'CTR São Vicente',11*s,'middle')+tx(SV[0]-34,SV[1]-34+11*s,'GND–FL105 · C',9.5*s,'middle');
+  h+=tx(PR[0]+10,PR[1]+44,'CTR Praia · GND–FL085 · C',11*s,'middle');
+  h+=tx(SN[0]-20,SN[1]+22,'ATZ S. Nicolau · G',9.5*s,'middle')+tx(MA[0]+22,MA[1]+4,'ATZ Maio · G',9.5*s)+tx(SF[0]-6,SF[1]+24,'ATZ S. Filipe · G',9.5*s,'middle');
+  var wp={};
+  function addw(r){r[1].forEach(function(n){if(!NAV[n])wp[n]=1})}
+  LO.forEach(addw);UP.forEach(addw);
+  h+='<g id="gLo">'+LO.map(function(r){return route(r,'C',s,'7 4')}).join('')+'</g>';
+  h+='<g id="gUp">'+UP.map(function(r){return route(r,'A',s)}).join('')+'</g>';
+  h+='<g id="gWp">';
+  for(var n in wp){var q=pp(n),a=4*s;h+='<polygon points="'+(q[0])+','+(q[1]-a)+' '+(q[0]-a)+','+(q[1]+a*.8)+' '+(q[0]+a)+','+(q[1]+a*.8)+'" style="fill:var(--fg);stroke:none"/>'+tx(q[0]+6*s,q[1]-5*s,n,9*s)}
+  h+='</g><g id="gNv">';
+  for(var k in NAV){var q=pp(k),r=7*s;
+    h+=(NAV[k][0]=='NDB'?'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+r+'" style="fill:var(--card);stroke:var(--fg);stroke-width:1.6;stroke-dasharray:2 2"/><circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+r*.3+'" style="fill:var(--fg)"/>':'<polygon points="'+hex(q,r)+'" style="fill:var(--card);stroke:var(--fg);stroke-width:1.8"/><circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+r*.3+'" style="fill:var(--fg)"/>')
+      +tx(q[0]+r+3*s,q[1]+r+4*s,k+' '+NAV[k][0]+' '+NAV[k][1],10*s,'start',1)}
+  h+='</g>';
+  h+='<line x1="60" y1="790" x2="260" y2="790" style="stroke:var(--fg);stroke-width:2"/>'+tx(160,780,'200 NM (aprox.)',11*s,'middle')+tx(1170,60,'N ↑',15*s,'middle',1);
+  var m=document.getElementById('map');m.setAttribute('viewBox',vb);m.innerHTML=h;apply();
+}
+function hex(q,r){var a=[];for(var i=0;i<6;i++){var t=i*1.0472+.5236;a.push((q[0]+r*Math.cos(t)).toFixed(1)+','+(q[1]+r*Math.sin(t)).toFixed(1))}return a.join(' ')}
+var T={tUp:'gUp',tLo:'gLo',tNv:'gNv',tWp:'gWp',tGr:'gGr'};
+function apply(){for(var k in T){var e=document.getElementById(T[k]);if(e)e.style.display=document.getElementById(k).checked?'':'none'}}
+for(var k in T)document.getElementById(k).addEventListener('change',apply);
+var cur='all';
+function draw(){cur=='all'?render(1,'-40 10 1330 800'):render(.38,'655 405 360 330')}
+document.getElementById('bAll').onclick=function(){cur='all';draw()};
+document.getElementById('bZoom').onclick=function(){cur='zoom';draw()};
+// corte vertical
+function prof(){
+  var h='',y=function(f){return 345-f*1.05},cols=[
+   ['UIR/UTA',[[245,300,'A']]],['FIR inferior',[[0,245,'G']]],['Sal TMA',[[7,195,'C'],[195,245,'A']]],['Rotas inf.',[[30,195,'C'],[195,245,'A']]],['Rotas sup.',[[245,300,'A']]],['CTR Sal+BV',[[0,85,'C']]],['CTR S.Vic.',[[0,105,'C']]],['CTR Praia',[[0,85,'C']]],['ATZ AFIS',[[0,20,'G']]]];
+  for(var f=0;f<=300;f+=50)h+='<line x1="60" y1="'+y(f)+'" x2="790" y2="'+y(f)+'" style="stroke:var(--bd);stroke-width:1"/>'+tx(54,y(f)+4,'FL'+f,11,'end');
+  cols.forEach(function(c,i){var x=75+i*80;c[1].forEach(function(b){h+='<rect x="'+x+'" y="'+y(b[1])+'" width="56" height="'+(y(b[0])-y(b[1]))+'" '+st(b[2],.45,2)+'/>';
+    h+=tx(x+28,(y(b[1])+y(b[0]))/2+4,b[2],14,'middle',1)});
+    h+=tx(x+28,368,c[0],11,'middle')});
+  h+='<line x1="60" y1="'+y(245)+'" x2="790" y2="'+y(245)+'" style="stroke:var(--A);stroke-width:2;stroke-dasharray:6 3"/>'+tx(790,y(245)-5,'FL245 · separação FIR / UIR',11,'end',1);
+  h+='<line x1="60" y1="'+y(70)+'" x2="790" y2="'+y(70)+'" style="stroke:var(--fg);stroke-width:1.5;stroke-dasharray:2 4"/>'+tx(790,y(70)-5,'Altitude de transição 7000 ft (GVAC)',11,'end');
+  h+=tx(104,y(300)-6,'a UIR sobe até ilimitado',10,'middle')+tx(75,18,'Níveis de voo (FL) · escala vertical esquemática',11);
+  document.getElementById('prof').innerHTML=h;
+}
+draw();prof();
+})();
+</script>
+</body>
+</html>
